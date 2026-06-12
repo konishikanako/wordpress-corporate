@@ -1,0 +1,18 @@
+# WordPress 設定ファイル（パスワードが含まれるため）
+wp-config.php
+
+# アップロードファイル（容量が大きいため）
+wp-content/uploads/
+
+# キャッシュ
+wp-content/cache/
+
+# ログファイル
+*.log
+
+# OS生成ファイル
+.DS_Store
+Thumbs.db
+
+# Docker
+.env

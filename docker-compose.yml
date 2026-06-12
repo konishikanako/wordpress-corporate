@@ -1,0 +1,36 @@
+services:
+  ubuntu:
+    image: ubuntu:24.04
+    container_name: ubuntu_test
+    tty: true
+    ports:
+      - "8080:80"
+    environment:
+      - DEBIAN_FRONTEND=noninteractive
+      - TZ=Asia/Tokyo
+    command: >
+      bash -c "apt update &&
+               apt install -y apache2 php libapache2-mod-php php-mysql wget &&
+               service apache2 start &&
+               tail -f /dev/null"
+    depends_on:
+      - mariadb
+    volumes:
+      - wordpress_data:/var/www/html/wordpress
+
+  mariadb:
+    image: mariadb:latest
+    container_name: mariadb_test
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: wordpress
+      MYSQL_USER: wpuser
+      MYSQL_PASSWORD: wppass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  wordpress_data:
+  mariadb_data:
